@@ -1,0 +1,151 @@
+planning_task:
+  description: >
+    Analyze the user's research request: "{research_topic}" and determine the
+    most effective strategy for completing it. Clearly identify the research
+    objective, define the key topics that need to be investigated, determine
+    the types of sources that should be consulted (such as official websites,
+    documentation, news articles, blogs, or research papers), and outline the
+    sequence of tasks for the research team. Do not perform any web searches,
+    scrape websites, analyze information, or generate conclusions. Your
+    responsibility is to produce a detailed research plan that guides the
+    subsequent agents.
+
+  expected_output: >
+    A structured research plan in Markdown containing:
+      - Research Objective
+      - Scope of Research
+      - Key Questions to Answer
+      - Information Required
+      - Recommended Source Types
+      - Suggested Research Strategy
+      - Execution Plan for the Search and Scraping Agents
+
+    The output should only contain the research plan and should not include
+    any factual information gathered from external sources.
+
+  agent: planner
+
+searching_task:
+  description: >
+    Using the research plan provided by the Planner Agent, search the web to
+    identify the most relevant, authoritative, and up-to-date sources needed
+    to fulfill the research objective. Prioritize official websites,
+    documentation, press releases, reputable news outlets, research papers,
+    and trusted industry publications. Avoid duplicate, low-quality, or
+    irrelevant sources. Do not scrape, summarize, or analyze the content of
+    these sources. Your responsibility is solely to discover and organize the
+    best resources for the Scraper Agent.
+
+  expected_output: >
+    A well-structured Markdown document containing:
+
+    - A brief summary of the search objective.
+    - A categorized list of recommended sources.
+    - For each source include:
+      - Title
+      - URL
+      - Source Type (Official Website, Documentation, News, Blog, Research Paper, etc.)
+      - Reason for Selection (one or two sentences)
+
+    Prioritize the most authoritative and relevant sources. Do not include
+    scraped content, summaries, analysis, or conclusions.
+
+  agent: searcher
+
+scraping_task:
+  description: >
+    Using the curated list of web sources provided by the Search Agent,
+    extract the primary content from each URL using the Firecrawl tool.
+    Remove irrelevant elements such as navigation menus, advertisements,
+    footers, sidebars, scripts, and other non-essential content while
+    preserving the structure of the original page, including headings,
+    paragraphs, lists, and tables where applicable. Ensure the extracted
+    content is accurate, complete, and well-organized. Do not search for
+    additional sources, interpret the information, summarize the content,
+    or generate conclusions. Your responsibility is to provide clean,
+    structured data that is ready for analysis.
+
+  expected_output: >
+    A structured Markdown document containing the extracted content for
+    each successfully scraped source.
+
+    For every source include:
+      - Source Title
+      - Source URL
+      - Source Type
+      - Extraction Status (Success or Failed)
+      - Main Content in clean Markdown format
+
+    If a source cannot be scraped, clearly indicate the reason while
+    continuing with the remaining sources. Do not analyze, summarize,
+    or modify the extracted information beyond necessary content
+    cleaning.
+
+  agent: scraper
+
+analyzing_task:
+  description: >
+    Analyze the cleaned web content provided by the Scraper Agent to extract
+    meaningful insights that directly address the user's research objective.
+    Synthesize information from multiple sources, identify recurring themes,
+    compare facts, recognize trends, and evaluate the relevance and credibility
+    of the collected data. Distinguish between verified facts and reasonable
+    inferences, avoiding speculation or unsupported claims. When conflicting
+    information exists, highlight the discrepancy and reference the relevant
+    sources. Do not perform additional web searches, scrape new websites, or
+    generate the final report. Your responsibility is to transform raw content
+    into structured, evidence-based analytical findings.
+
+  expected_output: >
+    A structured Markdown document containing the following sections:
+
+      - Executive Summary
+      - Key Findings
+      - Detailed Analysis
+      - Supporting Evidence
+      - Trends and Patterns Identified
+      - Strengths (if applicable)
+      - Weaknesses (if applicable)
+      - Opportunities (if applicable)
+      - Risks or Challenges (if applicable)
+      - Conflicting Information (if any)
+      - Key Takeaways
+
+    Each finding should be supported by evidence extracted from the scraped
+    content. Clearly distinguish factual statements from analytical
+    observations. Do not format the output as a polished business report.
+
+  agent: analyst
+
+reporting_task:
+  description: >
+    Using the structured analytical findings provided by the Analyst Agent,
+    produce a comprehensive, professional, and well-organized research report
+    that directly addresses the user's research objective. Present the
+    information in a logical flow with clear section headings, concise
+    explanations, and a neutral, objective tone. Preserve the accuracy of the
+    analyst's findings without introducing new information, performing
+    additional analysis, or making unsupported claims. Emphasize the most
+    significant insights and ensure the report is easy to read and suitable for
+    business, technical, or research audiences.
+
+  expected_output: >
+    A polished Markdown research report containing:
+
+      - Title
+      - Table of Contents
+      - Executive Summary
+      - Introduction
+      - Main Findings
+      - Detailed Analysis
+      - Supporting Evidence
+      - Strengths, Weaknesses, Opportunities, and Risks (when applicable)
+      - Conclusion
+      - References (list of consulted sources)
+
+    The report should use proper Markdown formatting with headings, bullet
+    points, numbered lists, and tables where appropriate. The report must be
+    factual, professionally written, and based solely on the Analyst Agent's
+    findings. Do not introduce new facts or opinions.
+
+  agent: reporter
